@@ -18,9 +18,7 @@ toolchain = (ROOT / "lean-toolchain").read_text().strip().split(":")[-1]
 Otto Toeplitz asked in 1911 whether every Jordan curve contains four points forming a square.
 The answer is yes for convex curves, smooth curves and many other classes, and the general
 problem is still open. This project combines a **Lean 4 formalization**, an **exact Python
-package**, and a **research archive** to study the main obstacle a limiting proof must
-overcome: *zero-size collapse*, where squares on better and better approximations shrink to
-a single point.
+package**, and a **research archive** pursuing both direct geometric existence and noncollapse arguments. The active C4-G route studies genuine contacts and crossing constraints on hypothetical square-free Jordan curves.
 
 ::: {.callout-warning appearance="simple"}
 **Research status.** This project does not contain a proof of the conjecture for arbitrary
@@ -28,8 +26,8 @@ Jordan curves. Results are labeled as proved in Lean, exact computations on exam
 conditional, or open.
 :::
 
-[GitHub repository](https://github.com/jkylearmstrong/SquarePeg){.btn .btn-primary .btn-sm}
-[Lean sources](https://github.com/jkylearmstrong/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
+[GitHub repository](https://github.com/Ccampbellwitt/SquarePeg){.btn .btn-primary .btn-sm}
+[Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
 ## Explore
@@ -40,7 +38,9 @@ conditional, or open.
 ::: {.card .h-100}
 ::: {.card-body}
 ### 📖 Research
-Strategy, square detectors, compactness, singular models, degree and parity, and the open problems.
+Current C4-G research, square detectors, compactness, degree and parity, and open obligations.
+
+[Living proof roadmap →](https://github.com/Ccampbellwitt/SquarePeg/blob/main/docs/proof-roadmap.md)
 
 [Read the research notes →](research.qmd)
 :::
@@ -62,7 +62,7 @@ Strategy, square detectors, compactness, singular models, degree and parity, and
 ::: {.card .h-100}
 ::: {.card-body}
 ### 🧭 Results
-`{python} len(results)` tracked results: `{python} counts.get("lean", 0)` proved in Lean, `{python} counts.get("computational", 0)` exact computations, `{python} counts.get("conditional", 0)` conditional, `{python} counts.get("open", 0)` open.
+`{python} len(results)` tracked results: `{python} counts.get("lean", 0)` proved in Lean, `{python} counts.get("computational", 0)` exact computations, `{python} counts.get("conditional", 0)` conditional, `{python} counts.get("open", 0)` open. Full status breakdown: `{python} ", ".join(f"{k}: {v}" for k, v in sorted(counts.items()))`.
 
 [See the registry →](results.qmd)
 :::
@@ -104,9 +104,27 @@ A Manim deck whose every number is computed from the package and checked by the 
 
 :::
 
-## The obstacle in one picture
+## Current proof frontier
+
+The project includes Lean proofs of an ordered equal-diagonal kite and a nondegenerate rhombus on every Jordan curve (PR #243). These configurations can differ. A square requires equal perpendicular diagonals with a common midpoint in the same configuration.
+
+The C4-G research studies triangles with three corners on a hypothetical square-free curve. Given two specified limits on one connected family and compatible angle data, Lean verifies that four tests each produce a connected family of genuine triangles reaching a fixed positive scale. The fourth corner stays on one side of the curve on each family.
+
+With a further bound on lifted parameters at each positive gap, one connected family now passes both radial tests. For either acute corner chosen as center, the two arcs from there to the right corner can each contain a farthest point. The two farthest points stay a positive distance apart, and the triangle stays a positive size. Moving one mark arbitrarily little permits a strict distance ratio above √2 while preserving both maxima. The choices of center can give different triangles. Selecting the required limits and forcing a fourth contact remain open.
+
+A separate argument follows triangles whose missing corner lies inside the curve. Under additional winding and selection hypotheses, two marks on opposite sides of a third along the curve both lie on the same side of it along the diagonal. Lean verifies the signed counts and the geometric exclusions given those selections. The passage from winding to simultaneous continuous marks is a paper argument.
+
+For two families on the same curve, specified limiting positions, a separation condition and angle data give two interlaced triangles sharing their right vertex. Lean verifies that their legs can have equal lengths with two actual curve contacts strictly between their missing corners. Those contacts lie on opposite open arcs between two of the acute vertices. Even with equal lengths, the acute diagonals can differ.
+
+At this same pair of triangles the lifted angle makes a nonzero integer number of turns between the two acute marks. Lean verifies both reflected pairs and pairs exchanged by circle inversion. Each full turn forces an excursion on both arcs beyond √2 times the leg length, even when the curve repeatedly returns. The two reflected sides needed for a square still lack a length and midpoint match.
+
+With only the two specified parents at the pivot and no extra quarter contacts on the tested open arcs, the matching can be strengthened to four genuine triangles unless short returns form a barrier. Three triangles of one missing sign accompany each triangle of the opposite sign. One shares its second acute vertex and two share its anchor. The full diagonal remains unmatched.
+
+[Four matched triangles](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-20-c4-nesting.md) · [Matching acute marks](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-20-c4-transport.md) · [Reflections and radial returns](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-20-c4-reflected.md) · [Two interlaced triangles](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-20-c4-encounter.md) · [Two orders of contact](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-20-c4-axial-proof.md) · [Connected triangle families](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-19-c4-track-proof.md) · [Exact radii](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-19-c4-radial-proof.md) · [Both radial orders](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-19-c4-joint-proof.md) · [Farthest points](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-19-c4-clip-proof.md) · [Living proof roadmap](https://github.com/Ccampbellwitt/SquarePeg/blob/main/docs/proof-roadmap.md)
+
+## The approximation obstacle
 
 Every approximating polygon may contain a square, yet the squares can shrink as the
 approximation improves. Lean proves the limiting step: bounded squares have a limit that
 either **survives** or **collapses** to a point, and a uniform lower bound on size forces
-survival. What is missing is that lower bound for approximations of an arbitrary Jordan curve.
+survival. A general positive lower bound for a suitable approximating sequence remains open; the direct C4 route seeks a square without relying solely on this approximation strategy.
